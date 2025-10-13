@@ -113,7 +113,7 @@ const Footer = () => {
           borderTopColor: "rgba(160, 160, 255, 0.2)",
         }}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-4">
+        <div id="contact" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-4">
           {/* Main Footer Content */}
           <div className="mb-8">
             {/* brand section with social links */}

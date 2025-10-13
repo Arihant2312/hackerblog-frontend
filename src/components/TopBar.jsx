@@ -9,15 +9,19 @@ const TopBar = () => {
 
   const handleLogout = () => {
     clearUserProfile();
-    setMenuOpen(false); // close menu after logout
-    // Add any additional logout logic here if needed
+    setMenuOpen(false);
+  };
+
+  const scrollToSection = (id) => {
+    const section = document.getElementById(id);
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth" });
+      setMenuOpen(false);
+    }
   };
 
   const handleLogoClick = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -31,14 +35,17 @@ const TopBar = () => {
     >
       <div className="max-w-7xl mx-auto flex justify-between items-center px-4 sm:px-6 lg:px-8 h-16">
         {/* Brand */}
-        <Link to="/" className="flex items-center gap-2" onClick={handleLogoClick}>
+        <button
+          onClick={handleLogoClick}
+          className="flex items-center gap-2 cursor-pointer"
+        >
           <motion.h1
             whileHover={{ scale: 1.05 }}
             className="font-press-start text-lg sm:text-xl text-[rgb(160,160,255)] tracking-tight"
           >
             HackerBlog
           </motion.h1>
-        </Link>
+        </button>
 
         {/* Hamburger Button */}
         <button
@@ -50,6 +57,16 @@ const TopBar = () => {
 
         {/* Desktop Nav */}
         <nav className="hidden sm:flex items-center gap-4">
+          {["features", "about", "community", "contact"].map((item) => (
+            <button
+              key={item}
+              onClick={() => scrollToSection(item)}
+              className="font-google-code px-4 py-2 rounded-lg border border-transparent text-slate-300 hover:border-[rgb(160,160,255)] hover:text-[rgb(160,160,255)] hover:bg-[rgba(160,160,255,0.1)] transition-all duration-300"
+            >
+              {item.charAt(0).toUpperCase() + item.slice(1)}
+            </button>
+          ))}
+
           {userProfile ? (
             <>
               <span className="font-google-code text-sm text-slate-300">
@@ -86,6 +103,16 @@ const TopBar = () => {
             menuOpen ? "flex" : "hidden"
           } sm:hidden flex-col fixed top-16 right-0 w-56 h-[calc(100vh-60px)] bg-[rgb(28,28,64)] border-l border-[rgba(160,160,255,0.1)] border-b p-4 gap-4 z-40`}
         >
+          {["features", "about", "community", "contact"].map((item) => (
+            <button
+              key={item}
+              onClick={() => scrollToSection(item)}
+              className="font-google-code px-4 py-2 rounded-lg border border-transparent text-slate-300 hover:border-[rgb(160,160,255)] hover:text-[rgb(160,160,255)] hover:bg-[rgba(160,160,255,0.1)] transition-all duration-300"
+            >
+              {item.charAt(0).toUpperCase() + item.slice(1)}
+            </button>
+          ))}
+
           {userProfile ? (
             <div className="flex flex-col items-start gap-3">
               <span className="font-google-code text-sm text-slate-300">
@@ -122,4 +149,5 @@ const TopBar = () => {
   );
 };
 
-export default TopBar;
+export
+  default TopBar;
